@@ -1,0 +1,23 @@
+{
+  "name": "ai-passport-photo-maker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview --host 127.0.0.1",
+    "test": "node --test server/chat-api.test.js server/assistant-file-access.test.js server/background-image-api.test.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "onnxruntime-web": "^1.21.0",
+    "pica": "^10.0.3"
+  }
+}
