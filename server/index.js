@@ -13,6 +13,7 @@ const chatHandler = createChatHandler();
 
 const server = createServer(async (req, res) => {
   const origin = req.headers.origin;
+  const pathname = new URL(req.url, "http://localhost").pathname;
 
   if (origin && !allowedOrigins.includes(origin)) {
     res.writeHead(403);
@@ -34,15 +35,19 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  if (req.url === "/health" && req.method === "GET") {
+  if (pathname === "/health" && req.method === "GET") {
     res.writeHead(200, {
       "Content-Type": "application/json"
     });
-    res.end(JSON.stringify({ status: "Backend is running" }));
+
+    res.end(JSON.stringify({
+      status: "Backend is running"
+    }));
+
     return;
   }
 
-  if (req.url === "/api/chat") {
+  if (pathname === "/api/chat" && req.method === "POST") {
     await chatHandler(req, res);
     return;
   }
